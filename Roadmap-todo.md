@@ -91,20 +91,20 @@ public clicked = output<void>();
 
 > Normalmente ogni nuovo progetto nasce con una branch di origine chiamata `main` o `master` che viene usata per le release. Creando una branch `dev` basata su `main` possiamo sviluppare tutte le funzionalità su `dev` e fare merge su `main` solo quando vogliamo rilasciare una nuova versione stabile. Per ogni nuova funzionalità invece è buona pratica creare una branch dedicata basata su `dev`, in questo modo si mantiene la storia del progetto più pulita e organizzata. Faremo quindi una nuova branch per ogni funzionalità, la testeremo, la mergeremo su `dev` e alla fine quando avremo un numero sufficiente di funzionalità stabili faremo un merge da `dev` a `main` per rilasciare una nuova versione. Come nome usiamo `feature/nome-funzionalità` per identificare facilmente a cosa serve la branch, oppure `bugfix/nome-bug` per le correzioni di bug.
 
-- [ ] Deploy in anteprima su Firebase creando in `package.json` un nuovo script `preview` che lancia il seguente comando: `npm run build && firebase hosting:channel:deploy preview --expires 1d`;
+- [x] Deploy in anteprima su Firebase creando in `package.json` un nuovo script `preview` che lancia il seguente comando: `npm run build && firebase hosting:channel:deploy preview --expires 1d`;
 
 > Firebase mette a disposizione dei _canali di anteprima_ per evitare di effettuare il deploy di un errore _sull'ambiente di produzione_, in questo modo è possibile testare una nuova implementazione in un ambiente sicuro. Al termine dell'operazione viene rilasciata nel terminale una url temporanea (nel nostro caso dalla durata di 24h).
 
-- [ ] Testare le modifiche in anteprima e se tutto funziona correttamente procedere al deploy su produzione.
-- [ ] Commit su `feature/landing-page` e merge su `dev`, è possibile eliminare il branch `feature/landing-page` dopo il merge.
+- [x] Testare le modifiche in anteprima e se tutto funziona correttamente procedere al deploy su produzione.
+- [x] Commit su `feature/landing-page` e merge su `dev`, è possibile eliminare il branch `feature/landing-page` dopo il merge.
 
 <u>Per comodità (ma è del tutto opzionale, e più complesso) è possibile installare Git sul computer per gestire commit, branch e merge direttamente da VSCode. </u>
 
 ## Versione 0.0.3 - Toggle theme
-- [ ] Aggiornare versione dell'app nella costante dedicata;
-- [ ] Creare un nuovo branch `feature/toggle-theme` basato su `dev`;
-- [ ] Creare due classi all'interno di `styles.scss` chiamate `.light-theme` e `.dark-theme` lasciandole temporaneamente vuote;
-- [ ] Creare un nuovo servizio dentro `services` chiamato `theme.service` con `ng generate service services/theme`. Il servizio avrà una proprietà `_currentTheme` che può essere "light" o "dark", inizialmente impostata su "light". Il servizio avrà un metodo pubblico `toggleTheme()` che cambia il valore di `_currentTheme` e aggiorna la classe del body di conseguenza. Il servizio avrà anche un metodo privato `applyTheme()` che applica la classe corretta al body in base al valore di `_currentTheme` e la setta anche nel _localStorage_. Per agevolare il tutto utilizzeremo un _getter_ e un _setter_ lasciando tutto il resto privato;
+- [x] Aggiornare versione dell'app nella costante dedicata;
+- [x] Creare un nuovo branch `feature/toggle-theme` basato su `dev`;
+- [x] Creare due classi all'interno di `styles.scss` chiamate `.light-theme` e `.dark-theme` lasciandole temporaneamente vuote;
+- [x] Creare un nuovo servizio dentro `services` chiamato `theme.service` con `ng generate service services/theme`. Il servizio avrà una proprietà `_currentTheme` che può essere "light" o "dark", inizialmente impostata su "light". Il servizio avrà un metodo pubblico `toggleTheme()` che cambia il valore di `_currentTheme` e aggiorna la classe del body di conseguenza. Il servizio avrà anche un metodo privato `applyTheme()` che applica la classe corretta al body in base al valore di `_currentTheme` e la setta anche nel _localStorage_. Per agevolare il tutto utilizzeremo un _getter_ e un _setter_ lasciando tutto il resto privato;
 
 ```typescript
 private _currentTheme: "light" | "dark" = "light";
@@ -170,7 +170,7 @@ private applyTheme(): void {
 
 > Regola da usare d'ora in poi per le variabili globali: -- seguito da, gerarchicamente, la categoria a cui appartiene l'elemento. Esempio: --btn-fg-color (button > foreground color);
 
-- [ ] Aggiorniamo lo stile dei componenti _ui_ per usare le variabili e non colori fissi la impostati (ora assumeranno i valori di _defaul_ ovvero quelli inseriti in `:root`);
+- [x] Aggiorniamo lo stile dei componenti _ui_ per usare le variabili e non colori fissi la impostati (ora assumeranno i valori di _defaul_ ovvero quelli inseriti in `:root`);
 
 ```scss
 // esempio di uso di una variabile CSS;
@@ -180,8 +180,8 @@ button {
 }
 ```
 
-- [ ] Iniettare il servizio `ThemeService` nel `AppComponent` e chiamare il metodo `applyTheme()` all'interno del `ngOnInit()` per applicare il tema iniziale, questo assicura che quando l'app viene caricata venga applicato il tema corretto in base al valore di `currentTheme` (che salveremo anche su localStorage per mantenere la preferenza dell'utente);
-- [ ] Iniettare il servizio `ThemeService` anche nella `LandingPage` e collegare il metodo `toggleTheme()` al click del `icon-btn` per permettere all'utente di cambiare tema;
+- [x] Iniettare il servizio `ThemeService` nel `AppComponent` e chiamare il metodo `applyTheme()` all'interno del `ngOnInit()` per applicare il tema iniziale, questo assicura che quando l'app viene caricata venga applicato il tema corretto in base al valore di `currentTheme` (che salveremo anche su localStorage per mantenere la preferenza dell'utente);
+- [x] Iniettare il servizio `ThemeService` anche nella `LandingPage` e collegare il metodo `toggleTheme()` al click del `icon-btn` per permettere all'utente di cambiare tema;
 
 > Ci sono due modi per effettuare una _dependency injection_ (iniezione di dipendenza, ovvero tiriamo dentro qualcosa che ci serve a cui il componente diventerà dipendente) in Angular. Il primo è tramite il costruttore:
 > ```typescript
@@ -194,7 +194,7 @@ button {
 > In questo modo la dipendenza viene iniettata quando viene usata per la prima volta, ed è disponibile solo nella variabile in cui viene iniettata. Questo secondo metodo è essenziale dove non esiste un costruttore.
 
 
-- [ ] Nell'html della `LandingPage` l'icona del `icon-btn` deve cambiare in base al tema attivo, se il tema è "light" mostra l'icona "dark_mode", se il tema è "dark" mostra l'icona "light_mode";
+- [x] Nell'html della `LandingPage` l'icona del `icon-btn` deve cambiare in base al tema attivo, se il tema è "light" mostra l'icona "dark_mode", se il tema è "dark" mostra l'icona "light_mode";
 
 > Per aiutarci possiamo creare un _getter_ (un piccolo metodo che restituisce qualcosa e fa solo quello) nel componente che ci da l'icona da mostrare in base al tema attivo, in questo modo evitiamo di scrivere logica direttamente nell'html e rendiamo il codice più pulito e leggibile:
 > ```typescript
@@ -208,8 +208,8 @@ button {
 >```
 > Notare che `icon` ora è _bindato_ (bind) a `themeIcon` tramite le parentesi quadre, questo permette di aggiornare dinamicamente l'icona in base al tema attivo. Un valore statico invece verrebbe passato, come abbiamo fatto finora, senza parentesi.
 
-- [ ] Deploy in anteprima su Firebase e testare la funzionalità, se tutto funziona correttamente procedere al deploy su produzione.;
-- [ ] Commit su `feature/toggle-theme` e merge su `dev`, è possibile eliminare il branch `feature/toggle-theme` dopo il merge.
+- [x] Deploy in anteprima su Firebase e testare la funzionalità, se tutto funziona correttamente procedere al deploy su produzione.;
+- [x] Commit su `feature/toggle-theme` e merge su `dev`, è possibile eliminare il branch `feature/toggle-theme` dopo il merge.
 
 ## Versione 0.0.4 - Responsive design + avviso full screen che le dimensioni dello schermo non sono sufficienti per giocare
 

@@ -1,19 +1,56 @@
+:root {
+    --fg-color: #212121;
+    --bg-color: #efefef;
+
+    --btn-fg-color: #ffffff;
+    --btn-fg-muted-color: #666;
+    --btn-bg-color: #212121;
+    --btn-bg-muted-color: lightgrey;
+}
+
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
-html, body {
+html,
+body {
     width: 100%;
     height: 100%;
     font-family: 'Roboto', sans-serif;
 }
 
 .material-symbols-rounded {
-  font-variation-settings:
-  'FILL' 1,
-  'wght' 400,
-  'GRAD' 0,
-  'opsz' 24
+    font-variation-settings:
+        'FILL' 1,
+        'wght' 400,
+        'GRAD' 0,
+        'opsz' 24
+}
+
+.light-theme {
+    --fg-color: #212121;
+    --bg-color: #efefef;
+
+    --btn-fg-color: #ffffff;
+    --btn-bg-color: #212121;
+    --btn-fg-muted-color: #666;
+    --btn-bg-muted-color: lightgrey;
+
+    color: var(--fg-color);
+    background-color: var(--bg-color);
+}
+
+.dark-theme {
+    --fg-color: #ffffff;
+    --bg-color: #212121;
+
+    --btn-fg-color: #212121;
+    --btn-bg-color: #ffffff;
+    --btn-fg-muted-color: #666;
+    --btn-bg-muted-color: #434343;
+    
+    color: var(--fg-color);
+    background-color: var(--bg-color);
 }
